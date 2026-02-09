@@ -1,3 +1,5 @@
+using Calculadora.Formularios;
+
 namespace Calculadora
 {
     public partial class frmMenu : Form
@@ -23,6 +25,12 @@ namespace Calculadora
         {
             Registro reg = new Registro();
             reg.Show();
+        }
+
+        private void relojToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmTemporizadores rel = new frmTemporizadores();
+            rel.Show();
         }
     }
 }
