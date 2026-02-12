@@ -32,5 +32,11 @@ namespace Calculadora
             frmTemporizadores rel = new frmTemporizadores();
             rel.Show();
         }
+
+        private void editorToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmEditor edit = new frmEditor();
+            edit.Show();
+        }
     }
 }

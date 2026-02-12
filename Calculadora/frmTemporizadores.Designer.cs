@@ -53,7 +53,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(429, 129);
+            ClientSize = new Size(429, 136);
             Controls.Add(lblHora);
             Name = "frmTemporizadores";
             Text = "Reloj";
