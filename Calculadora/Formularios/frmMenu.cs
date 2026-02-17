@@ -38,5 +38,17 @@ namespace Calculadora
             frmEditor edit = new frmEditor();
             edit.Show();
         }
+
+        private void contadorToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmContador cont = new frmContador();
+            cont.Show();
+        }
+
+        private void xmlDirectorioToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmXMLAccess xmlac = new frmXMLAccess();
+            xmlac.Show();
+        }
     }
 }

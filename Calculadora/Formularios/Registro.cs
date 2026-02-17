@@ -16,12 +16,6 @@ namespace Calculadora
         {
             InitializeComponent();
         }
-
-        private void label1_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void btRegistrar_Click(object sender, EventArgs e)
         {
             persona.Add(new Personas() { Nombre = tbNombre.Text, Apellido = tbApellido.Text, Fecha = dtbFecha.Value });

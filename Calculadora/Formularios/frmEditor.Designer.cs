@@ -1,5 +1,7 @@
 ﻿
 
+
+
 namespace Calculadora
 {
     partial class frmEditor
@@ -30,7 +32,6 @@ namespace Calculadora
         /// </summary>
         private void InitializeComponent()
         {
-            statusStrip1 = new StatusStrip();
             rtbEditor = new RichTextBox();
             menuStrip1 = new MenuStrip();
             archivoToolStripMenuItem = new ToolStripMenuItem();
@@ -40,30 +41,33 @@ namespace Calculadora
             guardarComoToolStripMenuItem = new ToolStripMenuItem();
             toolStripSeparator1 = new ToolStripSeparator();
             salirToolStripMenuItem = new ToolStripMenuItem();
+            editorToolStripMenuItem = new ToolStripMenuItem();
+            fuenteToolStripMenuItem = new ToolStripMenuItem();
             ofpeditor = new OpenFileDialog();
             sfdEditor = new SaveFileDialog();
+            statusStrip1 = new StatusStrip();
+            tssEditor = new ToolStripStatusLabel();
+            ftdEditor = new FontDialog();
+            fontDialog1 = new FontDialog();
+            colorToolStripMenuItem = new ToolStripMenuItem();
+            crdEditor = new ColorDialog();
             menuStrip1.SuspendLayout();
+            statusStrip1.SuspendLayout();
             SuspendLayout();
-            // 
-            // statusStrip1
-            // 
-            statusStrip1.Location = new Point(0, 428);
-            statusStrip1.Name = "statusStrip1";
-            statusStrip1.Size = new Size(800, 22);
-            statusStrip1.TabIndex = 0;
             // 
             // rtbEditor
             // 
             rtbEditor.Dock = DockStyle.Fill;
             rtbEditor.Location = new Point(0, 24);
             rtbEditor.Name = "rtbEditor";
-            rtbEditor.Size = new Size(800, 404);
+            rtbEditor.Size = new Size(800, 426);
             rtbEditor.TabIndex = 1;
             rtbEditor.Text = "";
+            rtbEditor.TextChanged += rtbEditor_TextChanged;
             // 
             // menuStrip1
             // 
-            menuStrip1.Items.AddRange(new ToolStripItem[] { archivoToolStripMenuItem });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { archivoToolStripMenuItem, editorToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Size = new Size(800, 24);
@@ -80,41 +84,55 @@ namespace Calculadora
             // nuvoToolStripMenuItem
             // 
             nuvoToolStripMenuItem.Name = "nuvoToolStripMenuItem";
-            nuvoToolStripMenuItem.Size = new Size(180, 22);
+            nuvoToolStripMenuItem.Size = new Size(158, 22);
             nuvoToolStripMenuItem.Text = "nuvo";
             nuvoToolStripMenuItem.Click += nuvoToolStripMenuItem_Click;
             // 
             // abrirToolStripMenuItem
             // 
             abrirToolStripMenuItem.Name = "abrirToolStripMenuItem";
-            abrirToolStripMenuItem.Size = new Size(180, 22);
+            abrirToolStripMenuItem.Size = new Size(158, 22);
             abrirToolStripMenuItem.Text = "abrir";
             abrirToolStripMenuItem.Click += abrirToolStripMenuItem_Click;
             // 
             // guardarToolStripMenuItem
             // 
             guardarToolStripMenuItem.Name = "guardarToolStripMenuItem";
-            guardarToolStripMenuItem.Size = new Size(180, 22);
+            guardarToolStripMenuItem.Size = new Size(158, 22);
             guardarToolStripMenuItem.Text = "guardar";
             guardarToolStripMenuItem.Click += guardarToolStripMenuItem_Click;
             // 
             // guardarComoToolStripMenuItem
             // 
             guardarComoToolStripMenuItem.Name = "guardarComoToolStripMenuItem";
-            guardarComoToolStripMenuItem.Size = new Size(180, 22);
+            guardarComoToolStripMenuItem.Size = new Size(158, 22);
             guardarComoToolStripMenuItem.Text = "guardar como...";
             guardarComoToolStripMenuItem.Click += guardarComoToolStripMenuItem_Click;
             // 
             // toolStripSeparator1
             // 
             toolStripSeparator1.Name = "toolStripSeparator1";
-            toolStripSeparator1.Size = new Size(177, 6);
+            toolStripSeparator1.Size = new Size(155, 6);
             // 
             // salirToolStripMenuItem
             // 
             salirToolStripMenuItem.Name = "salirToolStripMenuItem";
-            salirToolStripMenuItem.Size = new Size(180, 22);
+            salirToolStripMenuItem.Size = new Size(158, 22);
             salirToolStripMenuItem.Text = "Salir";
+            // 
+            // editorToolStripMenuItem
+            // 
+            editorToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { fuenteToolStripMenuItem, colorToolStripMenuItem });
+            editorToolStripMenuItem.Name = "editorToolStripMenuItem";
+            editorToolStripMenuItem.Size = new Size(50, 20);
+            editorToolStripMenuItem.Text = "Editor";
+            // 
+            // fuenteToolStripMenuItem
+            // 
+            fuenteToolStripMenuItem.Name = "fuenteToolStripMenuItem";
+            fuenteToolStripMenuItem.Size = new Size(180, 22);
+            fuenteToolStripMenuItem.Text = "Fuente";
+            fuenteToolStripMenuItem.Click += fuenteToolStripMenuItem_Click;
             // 
             // ofpeditor
             // 
@@ -125,18 +143,44 @@ namespace Calculadora
             // 
             sfdEditor.Filter = "\"Archivos de texto\"|*.txt";
             // 
+            // statusStrip1
+            // 
+            statusStrip1.Items.AddRange(new ToolStripItem[] { tssEditor });
+            statusStrip1.Location = new Point(0, 428);
+            statusStrip1.Name = "statusStrip1";
+            statusStrip1.Size = new Size(800, 22);
+            statusStrip1.TabIndex = 3;
+            statusStrip1.Text = "statusStrip1";
+            // 
+            // tssEditor
+            // 
+            tssEditor.Name = "tssEditor";
+            tssEditor.Size = new Size(60, 17);
+            tssEditor.Text = "0 palabras";
+            tssEditor.Click += tssEditor_Click;
+            tssEditor.TextChanged += tssEditor_TextChanged;
+            // 
+            // colorToolStripMenuItem
+            // 
+            colorToolStripMenuItem.Name = "colorToolStripMenuItem";
+            colorToolStripMenuItem.Size = new Size(180, 22);
+            colorToolStripMenuItem.Text = "Color";
+            colorToolStripMenuItem.Click += colorToolStripMenuItem_Click;
+            // 
             // frmEditor
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
-            Controls.Add(rtbEditor);
             Controls.Add(statusStrip1);
+            Controls.Add(rtbEditor);
             Controls.Add(menuStrip1);
             MainMenuStrip = menuStrip1;
             Name = "frmEditor";
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
+            statusStrip1.ResumeLayout(false);
+            statusStrip1.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -144,9 +188,11 @@ namespace Calculadora
 
 
 
+
+
         #endregion
 
-        private StatusStrip statusStrip1;
+        private StatusStrip tssStatus;
         private RichTextBox rtbEditor;
         private MenuStrip menuStrip1;
         private ToolStripMenuItem archivoToolStripMenuItem;
@@ -158,5 +204,13 @@ namespace Calculadora
         private ToolStripMenuItem salirToolStripMenuItem;
         private OpenFileDialog ofpeditor;
         private SaveFileDialog sfdEditor;
+        private StatusStrip statusStrip1;
+        private ToolStripStatusLabel tssEditor;
+        private ToolStripMenuItem editorToolStripMenuItem;
+        private ToolStripMenuItem fuenteToolStripMenuItem;
+        private FontDialog ftdEditor;
+        private ToolStripMenuItem colorToolStripMenuItem;
+        private FontDialog fontDialog1;
+        private ColorDialog crdEditor;
     }
 }

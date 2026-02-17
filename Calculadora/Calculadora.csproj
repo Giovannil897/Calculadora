@@ -9,7 +9,27 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Formularios\" />
+    <Compile Update="Formularios\Burbuja.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Formularios\Calculadora.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Formularios\frmContador.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Formularios\frmEditor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Formularios\frmMenu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Formularios\frmTemporizadores.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Formularios\Registro.cs">
+      <SubType>Form</SubType>
+    </Compile>
   </ItemGroup>
 
 </Project>

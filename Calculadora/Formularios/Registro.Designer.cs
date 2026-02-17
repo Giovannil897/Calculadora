@@ -130,7 +130,6 @@
             label1.Size = new Size(51, 15);
             label1.TabIndex = 0;
             label1.Text = "Nombre";
-            label1.Click += label1_Click;
             // 
             // tabPage2
             // 
@@ -155,7 +154,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(798, 447);
             Controls.Add(tabControl1);
             Name = "Registro";
             Text = "Form1";
